@@ -1,5 +1,7 @@
 # Zoetrope Maker
 
+**[App öffnen](https://newjoker93.github.io/Zoetrope-Maker/)**
+
 Eine kostenlose Web-App, mit der du eigene Zoetrop-Scheiben für den Schallplattenspieler gestaltest und auf normalem Papier ausdruckst. Auf dem laufenden Plattenteller erwachen die Figuren durch die Handykamera zum Leben. Die App läuft komplett im Browser und braucht weder Server noch Konto noch Installation.
 
 ![Tanzende Figuren und Discokugeln auf der drehenden Scheibe, durch die Kamera gesehen](bild-animation.gif)
@@ -87,14 +89,6 @@ Unter **Über diese App** kannst du alle gespeicherten Scheiben samt eigenen Bil
 ## Datenspeicherung
 
 Scheiben und Bilder bleiben auf deinem Gerät im Browser. Die App überträgt nichts an einen Server und lädt weder Schriften noch Programmteile von fremden Seiten. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde. Lade deshalb ab und zu eine Sicherung herunter.
-
-## Veröffentlichung mit GitHub Pages
-
-1. Diese Dateien in das Repository hochladen, alle in die oberste Ebene: `index.html`, `README.md`, `manifest.webmanifest`, `sw.js`, `icon-180.png`, `icon-192.png` und `icon-512.png`. Die Zusatzdateien sorgen für das App-Symbol und die Offline-Nutzung. Die Bilder `bild-….jpg` und `bild-animation.gif` gehören nur zu dieser Anleitung.
-2. Unter **Settings → Pages** die Veröffentlichung vom Hauptzweig (`main`) aktivieren.
-3. Die angezeigte Adresse öffnen. Beim ersten Mal kann es ein paar Minuten dauern.
-
-Bei einer neuen Version die Nummer in `sw.js` (Zeile `CACHE`) mit erhöhen, damit alte Offline-Dateien verschwinden.
 
 ## Sicherheit
 
