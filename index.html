@@ -2049,10 +2049,11 @@ Eine kostenlose Web-App, mit der du eigene Zoetrop-Scheiben für den Schallplatt
 
 ## Version
 
-Aktuelle Version: **1.1.0** (25.12.2026)
+Aktuelle Version: **1.2.0** (25.12.2026)
 
 ### Änderungsverlauf
 
+- **1.2.0** (25.12.2026): Überschlag: wandernde Figuren können sich unterwegs bis zu fünfmal um sich selbst drehen, in beide Richtungen
 - **1.1.0** (25.12.2026): Figuren können auf einer Spirale von innen nach außen, von außen nach innen oder hin und her wandern; neue Vorlage Raketenflug
 - **1.0.3** (25.12.2026): Neuer Name „Zoetrope Maker“ in beiden Sprachen; MIT-Lizenz eingetragen
 - **1.0.2** (25.12.2026): Detailansicht und eigene kleine Vorschau für die Mitte; neue Hintergrundmuster sind sofort sichtbar und in Bewegung; Muster-Richtung wirkt immer; kleine Ringvorschau zeigt auch das Hintergrundmuster
@@ -2062,7 +2063,7 @@ Aktuelle Version: **1.1.0** (25.12.2026)
 ## Funktionen
 
 - Vorschau auf einem gezeichneten Plattenspieler: durch die Kamera, mit bloßem Auge oder im Stillstand
-- Figuren auf Reisen: auf einer Spirale von innen nach außen, zurück oder hin und her, mit einstellbarer Länge
+- Figuren auf Reisen: auf einer Spirale von innen nach außen, zurück oder hin und her, mit einstellbarer Länge und Überschlag
 - Ringe bearbeiten: Figurgröße, Tempo, Richtung, Wandern, Ringbreite, Hintergrundmuster und alle Farben
 - Aufteilung mit vielen Ringen oder mit wenigen, großen Ringen
 - Eigene Fotos und Logos, die hüpfen, sich drehen, pulsieren, wackeln oder umklappen
@@ -2140,7 +2141,7 @@ html:has(#pin.on){scroll-padding-top:170px}
 {
 let lang='de';const tx=(d,e)=>lang=='en'?e:d,$=i=>document.getElementById(i),TAU=Math.PI*2,clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------- Umgebung: in Claude oder eigenständig (GitHub Pages) ---------- */
-const APPV='1.1.0',APPD='25.12.2026',WEB=(()=>{let top=true;try{top=self===self.top}catch{top=false}return top&&!window.claude?.use})();
+const APPV='1.2.0',APPD='25.12.2026',WEB=(()=>{let top=true;try{top=self===self.top}catch{top=false}return top&&!window.claude?.use})();
 const idb=(store,mode,fn)=>new Promise((y,n)=>{const o=indexedDB.open('zoetrop',1);o.onupgradeneeded=()=>['scheiben','bilder'].forEach(k=>o.result.createObjectStore(k));o.onerror=()=>n(o.error);o.onsuccess=()=>{const d=o.result,t=d.transaction(store,mode),q=fn(t.objectStore(store));t.oncomplete=()=>{d.close();y(q?.result)};t.onerror=t.onabort=()=>{d.close();n(t.error)}}});
 const listDiscs=async()=>{const k=await idb('scheiben','readonly',s=>s.getAllKeys()),v=await idb('scheiben','readonly',s=>s.getAll());return k.map((id,i)=>({id,data:()=>v[i]}))};
 let discCb=()=>{};const tellDiscs=async()=>discCb({docs:await listDiscs()});
@@ -2209,7 +2210,7 @@ function nPart(p,dep,cnt){if(!p||typeof p!='object'||dep>6||++cnt.n>90)return nu
 const shade=c=>{const v=(c.length==4?[...c.slice(1)].map(x=>x+x):c.slice(1).match(/../g)).map(x=>parseInt(x,16)),d=v[0]*.3+v[1]*.6+v[2]*.1>140;return'#'+v.map(x=>Math.round(d?x*.76:x+(255-x)*.26).toString(16).padStart(2,'0')).join('')};
 const seen=b=>{if(b.pattern!='uni'&&b.a.toLowerCase()==b.b.toLowerCase())b.b=shade(b.a);return b};
 const nBg=b=>seen({pattern:PATS[b?.pattern]?b.pattern:'uni',a:hex(b?.a,'#ffffff').slice(0,7),b:hex(b?.b,'#dddddd').slice(0,7),per:Math.max(1,Math.round(num(b?.per,.1,3,1))),drift:Math.round(num(b?.drift,-8,8,0))});
-function nScene(s){if(!s||!Array.isArray(s.rings)||!s.rings.length)throw Error('leer');return{title:nm(String(s.title||tx('Meine Scheibe','My disc')).slice(0,60)),core:nBg(s.core),big:!!s.big,rings:s.rings.slice(0,9).filter(r=>r&&typeof r=='object').map(r=>({name:nm(String(r.name||'Ring').slice(0,40)),h:num(r.h,15,220,100),cycles:Math.round(num(r.cycles,1,8,2)),drift:Math.round(num(r.drift,-2,2,0)),scale:num(r.scale,.4,1.6,1),flow:['out','in','swing'].includes(r.flow)?r.flow:'',turns:Math.round(num(r.turns,2,6,3)),bg:nBg(r.bg),parts:(Array.isArray(r.parts)?r.parts:[]).map((c=>p=>nPart(p,0,c))({n:0})).filter(Boolean)})).map((o,i)=>{const p=s.rings.filter(r=>r&&typeof r=='object')[i].pic,m=s.rings.filter(r=>r&&typeof r=='object')[i].mv;if(p&&/^[\w-]{1,64}$/.test(p.src)){o.pic={src:p.src,w:num(p.w,5,100,80),h:num(p.h,5,100,80)};o.mv=Object.hasOwn(MV,m)?m:'huepfen';o.parts=picParts(o.pic,o.mv);loadPic(p.src)}return o})}}
+function nScene(s){if(!s||!Array.isArray(s.rings)||!s.rings.length)throw Error('leer');return{title:nm(String(s.title||tx('Meine Scheibe','My disc')).slice(0,60)),core:nBg(s.core),big:!!s.big,rings:s.rings.slice(0,9).filter(r=>r&&typeof r=='object').map(r=>({name:nm(String(r.name||'Ring').slice(0,40)),h:num(r.h,15,220,100),cycles:Math.round(num(r.cycles,1,8,2)),drift:Math.round(num(r.drift,-2,2,0)),scale:num(r.scale,.4,1.6,1),flow:['out','in','swing'].includes(r.flow)?r.flow:'',turns:Math.round(num(r.turns,2,6,3)),roll:Math.round(num(r.roll,-5,5,0)),bg:nBg(r.bg),parts:(Array.isArray(r.parts)?r.parts:[]).map((c=>p=>nPart(p,0,c))({n:0})).filter(Boolean)})).map((o,i)=>{const p=s.rings.filter(r=>r&&typeof r=='object')[i].pic,m=s.rings.filter(r=>r&&typeof r=='object')[i].mv;if(p&&/^[\w-]{1,64}$/.test(p.src)){o.pic={src:p.src,w:num(p.w,5,100,80),h:num(p.h,5,100,80)};o.mv=Object.hasOwn(MV,m)?m:'huepfen';o.parts=picParts(o.pic,o.mv);loadPic(p.src)}return o})}}
 /* ---------- Eigene Bilder ---------- */
 const PICS={},jobs={};
 const setPic=(id,data)=>new Promise((y,n)=>{const im=new Image();im.onload=()=>{PICS[id]={im,data};dirty();y()};im.onerror=n;im.src=data});
@@ -2243,7 +2244,7 @@ function drawTest(T,S,N,D){T.path(ell(100,100),'#ffffff');pat(T,bg('strahlen','#
 function draw(T,S,N,D){const{out,core}=layout(S,N);for(const l of out)pat(T,l.r.bg,l.i,l.o,N);pat(T,S.core,0,core,N);
  for(const{r,mo,g,W,q}of out){if(!r.parts.length)continue;const M=N+r.drift,go=r.flow&&W>1,trip=go&&r.flow!='swing',n=trip?W*N:M;
   for(let j=0;j<n;j++){const i=trip&&r.flow=='in'?n-1-j:j;let s=W-1,z=1;if(trip){const w=(i+.5)/N;s=w-.5;z=Math.min(1,w/.7,(W-w)/.4)}else if(go)s=(W-1)*(1-Math.cos(TAU*j/M))/2;
-   const m=mo*q**(W-1-s),k=TAU*m/N/100*r.scale*g*Math.max(.001,z);T.push(0,0,-j*360/M,1,1,1);T.push(0,-m,0,k,k,1);r.parts.forEach(p=>part(T,p,j*r.cycles/(trip?N:M)));T.pop();T.pop()}}
+   const m=mo*q**(W-1-s),k=TAU*m/N/100*r.scale*g*Math.max(.001,z);T.push(0,0,-j*360/M,1,1,1);T.push(0,-m,go?360*r.roll*j/n:0,k,k,1);r.parts.forEach(p=>part(T,p,j*r.cycles/(trip?N:M)));T.pop();T.pop()}}
  holes(T,D)}
 /* ---------- Zustand ---------- */
 let S,undo=[],view='cam',near=false,openRing=-1,curId=null;
@@ -2277,7 +2278,7 @@ const spd=(id,b,main)=>{if(b.pattern=='uni')return[];let dir=b.drift<0?-1:1;retu
 function list(){minis.length=0;$('spread').value=S.big?'1':'';const box=$('rings');box.replaceChildren(...S.rings.map((r,i)=>{const c=el('canvas',{width:144,height:144});c.setAttribute('aria-hidden','true');minis.push({el:c,r});const op=openRing==i,b=el('button',{textContent:op?tx('Schließen','Close'):tx('Bearbeiten','Edit')});b.setAttribute('aria-expanded',op);b.onclick=()=>{openRing=op?-1:i;wish='';list()};
  const w=el('div',{className:'ring'},el('div',{className:'head'},c,el('b',{textContent:r.name}),b));if(!op)return w;
  const mv=(d,t)=>{const x=el('button',{textContent:t,disabled:!S.rings[i+d]});x.onclick=()=>{mark();S.rings.splice(i+d,0,S.rings.splice(i,1)[0]);openRing=i+d;list();dirty()};return x},del=el('button',{textContent:tx('Löschen','Delete'),disabled:S.rings.length<2});del.onclick=()=>{mark();S.rings.splice(i,1);openRing=-1;list();dirty()};
- const g=el('div',{className:'ctl'});if(r.pic)g.append(sel('rv',tx('Bewegung','Motion'),mvN(),r.mv,v=>{r.mv=v;r.parts=picParts(r.pic,v)}));if(r.parts.length){g.append(range('rs',tx('Figurgröße','Figure size'),.5,1.6,.05,r.scale,v=>r.scale=v),range('rc',tx('Tempo','Speed'),1,8,1,r.cycles,v=>r.cycles=v),sel('rd',tx('Figuren wandern','Figures drift'),[[-1,tx('nach links','to the left')],[0,tx('bleiben stehen','stay in place')],[1,tx('nach rechts','to the right')]],Math.sign(r.drift),v=>r.drift=+v),sel('rf',tx('Weg der Figur','Path of the figure'),[['',tx('bleibt in ihrem Ring','stays in its ring')],['out',tx('von innen nach außen','from the centre outwards')],['in',tx('von außen nach innen','from the edge inwards')],['swing',tx('hin und her','back and forth')]],r.flow,v=>{r.flow=v;setTimeout(list)}));if(r.flow)g.append(range('rt',tx('Länge des Wegs','Length of the path'),2,6,1,r.turns,v=>r.turns=v))}
+ const g=el('div',{className:'ctl'});if(r.pic)g.append(sel('rv',tx('Bewegung','Motion'),mvN(),r.mv,v=>{r.mv=v;r.parts=picParts(r.pic,v)}));if(r.parts.length){g.append(range('rs',tx('Figurgröße','Figure size'),.5,1.6,.05,r.scale,v=>r.scale=v),range('rc',tx('Tempo','Speed'),1,8,1,r.cycles,v=>r.cycles=v),sel('rd',tx('Figuren wandern','Figures drift'),[[-1,tx('nach links','to the left')],[0,tx('bleiben stehen','stay in place')],[1,tx('nach rechts','to the right')]],Math.sign(r.drift),v=>r.drift=+v),sel('rf',tx('Weg der Figur','Path of the figure'),[['',tx('bleibt in ihrem Ring','stays in its ring')],['out',tx('von innen nach außen','from the centre outwards')],['in',tx('von außen nach innen','from the edge inwards')],['swing',tx('hin und her','back and forth')]],r.flow,v=>{r.flow=v;setTimeout(list)}));if(r.flow)g.append(range('rt',tx('Länge des Wegs','Length of the path'),2,6,1,r.turns,v=>r.turns=v),range('ru',tx('Überschlag','Tumble'),0,5,1,Math.abs(r.roll),v=>{r.roll=v*+$('rud').value;$('rud').closest('label').hidden=!v}),(()=>{const l=sel('rud',tx('Überschlag-Richtung','Tumble direction'),[[1,tx('rechtsherum','clockwise')],[-1,tx('linksherum','anticlockwise')]],r.roll<0?-1:1,v=>r.roll=Math.abs(r.roll)*v);l.hidden=!r.roll;return l})())}
  g.append(range('rh',tx('Ringbreite','Ring width'),15,200,5,r.h,v=>r.h=v),sel('rp',tx('Hintergrund','Background'),Object.entries(PATS).map(([k,v])=>[k,nm(v)]),r.bg.pattern,v=>setPat(r.bg,v)),...spd('rm',r.bg,!r.parts.length));
  const cols=new Map();walk(r.parts,p=>['fill','stroke'].forEach(k=>{if(p[k])(cols.get(p[k])||cols.set(p[k],[]).get(p[k])).push([p,k])}));
  const cr=el('div',{className:'row'},el('b',{className:'note',textContent:tx('Farben','Colours')}),pick(r.bg.a,tx('Hintergrund','Background'),v=>r.bg.a=v),pick(r.bg.b,tx('Musterfarbe','Pattern colour'),v=>r.bg.b=v),...[...cols].filter(([k])=>k.length<9).slice(0,12).map(([k,u])=>pick(k,tx('Figurfarbe','Figure colour'),v=>u.forEach(([p,a])=>p[a]=v))));
@@ -2292,7 +2293,7 @@ function info(){const{N,fps,D,rpm}=cfg(),{out}=layout(S,N),miss=S.rings.length-o
 const SPEC=()=>`Du gestaltest flache Phenakistiskop-/Zoetrop-Scheiben, die auf Papier gedruckt und auf einem Plattenspieler gedreht werden. Jeder Ring wiederholt EINE Figur ${cfg().N} mal rundum, jedes Mal in der nächsten Bewegungsphase. Antworte NUR mit einem JSON-Objekt, ohne Erklärung.
 
 {"title":"kurz","core":BG,"rings":[RING,...]}  // rings[0] ist ganz außen
-RING={"name":"kurz","h":${S.big?'130-200':'80-160'},"cycles":1-6,"drift":-1|0|1,"flow":""|"out"|"in"|"swing","turns":2-6,"bg":BG,"parts":[PART,...]}
+RING={"name":"kurz","h":${S.big?'130-200':'80-160'},"cycles":1-6,"drift":-1|0|1,"flow":""|"out"|"in"|"swing","turns":2-6,"roll":-5..5,"bg":BG,"parts":[PART,...]}
 BG={"pattern":"uni|strahlen|wellen|zacken|punkte|spirale","a":"#rrggbb","b":"#rrggbb","per":1|2,"drift":-8..8}  // a=Grund, b=Muster, drift=Tempo und Richtung, 0 steht still
 PART={"t":"path|circle|ellipse|rect|group", ...}
  path: "d" (SVG-Pfad) | circle: "r" | ellipse: "rx","ry" | rect: "w","h","rr" (um x,y zentriert) | group: "parts":[...] (Gelenk, dreht um eigenen Ursprung)
@@ -2301,7 +2302,7 @@ PART={"t":"path|circle|ellipse|rect|group", ...}
 
 Regeln:
 - Figurkasten: x ${S.big?'-37..37 (schmale, hohe Figuren)':'-46..46'}, y -h/2..h/2. Negatives y zeigt nach AUSSEN (oben). Figur füllt den Kasten gut aus und bleibt in jeder Phase darin.
-- flow: "out" = die Figur wandert auf einer Spirale von innen nach außen und wird dabei größer, "in" = umgekehrt, "swing" = hin und her, "" = bleibt im Ring. turns = so viele Umdrehungen ist sie unterwegs; der Ring braucht dann turns-mal so viel Platz. Mit flow höchstens 1 bis 2 weitere Ringe planen. Nutze flow, wenn die Idee nach Fliegen, Fallen, Auftauchen oder Reisen klingt.
+- flow: "out" = die Figur wandert auf einer Spirale von innen nach außen und wird dabei größer, "in" = umgekehrt, "swing" = hin und her, "" = bleibt im Ring. turns = so viele Umdrehungen ist sie unterwegs; der Ring braucht dann turns-mal so viel Platz. roll = so oft überschlägt sich die Figur auf dem ganzen Weg (0 = gar nicht), passend für Trudeln, Fallen oder Werfen. Mit flow höchstens 1 bis 2 weitere Ringe planen. Nutze flow, wenn die Idee nach Fliegen, Fallen, Auftauchen oder Reisen klingt.
 - cycles: 1-2 für langsame, 3-6 für schnelle Bewegung. h: 25-50 für reine Musterringe mit "parts":[].
 - ${S.big?'Genau 3 verschiedene Figurenringe und 1 schmaler Musterring ganz außen':'4 bis 6 Ringe: 3 bis 4 verschiedene Figurenringe, dazu 1 bis 2 Musterringe als Rahmen'}.
 - Ringe mit "pic" zeigen ein Foto des Nutzers: "pic" und "mv" unverändert übernehmen, "parts":[] lassen.
@@ -2335,7 +2336,7 @@ function askRing(q){const w=wish.trim();if(!w){say(tx('Schreib daneben, was dies
  const old=clone(q),pal=slim(S.rings.map(x=>({name:x.name,bg:x.bg})));
  run(`\n\nDiesmal geht es nur um EINEN Ring einer bestehenden Scheibe („${S.title}“). Die anderen Ringe zur Orientierung bei Farben: ${pal}\n\nBisheriger Ring:\n${slim(old.pic?{...old,pic:undefined,mv:undefined}:old)}\n\nZeichne ihn nach diesem Wunsch neu und gib NUR ein einzelnes RING-Objekt zurück (kein title, kein core, kein rings):\n`+w,q,o=>{
   const n=nScene({rings:[o.rings?.[0]||o]}).rings[0],i=S.rings.indexOf(q);if(!n.parts.length)throw Error();if(i<0){say(tx('Der Ring wurde inzwischen geändert, die neue Zeichnung passt nicht mehr dazu.','The ring has changed in the meantime, so the new drawing no longer fits.'));return}
-  mark();n.scale=q.scale;if(o.flow==null&&!o.rings){n.flow=q.flow;n.turns=q.turns}S.rings[i]=n;if(openRing==i)wish='';rnote={r:n,t:tx('Fertig. Mit „Rückgängig“ bekommst du den alten Ring zurück.','Done. “Undo” brings the old ring back.')};list();dirty()})}
+  mark();n.scale=q.scale;if(o.flow==null&&!o.rings){n.flow=q.flow;n.turns=q.turns;n.roll=q.roll}S.rings[i]=n;if(openRing==i)wish='';rnote={r:n,t:tx('Fertig. Mit „Rückgängig“ bekommst du den alten Ring zurück.','Done. “Undo” brings the old ring back.')};list();dirty()})}
 $('make').onclick=()=>ask(false);$('tweak').onclick=()=>ask(true);$('stop').onclick=()=>{ctl?.abort();ctl=null;busyUi();say(tx('Abgebrochen.','Cancelled.'),jobRing)};
 /* ---------- Dateien ---------- */
 const DPI=300,mm=v=>Math.round(v/25.4*DPI),dsay=t=>$('dmsg').textContent=t;

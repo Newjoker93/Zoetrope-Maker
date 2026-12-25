@@ -10,10 +10,11 @@ Eine kostenlose Web-App, mit der du eigene Zoetrop-Scheiben für den Schallplatt
 
 ## Version
 
-Aktuelle Version: **1.1.0** (25.12.2026)
+Aktuelle Version: **1.2.0** (25.12.2026)
 
 ### Änderungsverlauf
 
+- **1.2.0** (25.12.2026): Überschlag: wandernde Figuren können sich unterwegs bis zu fünfmal um sich selbst drehen, in beide Richtungen
 - **1.1.0** (25.12.2026): Figuren können auf einer Spirale von innen nach außen, von außen nach innen oder hin und her wandern; neue Vorlage Raketenflug
 - **1.0.3** (25.12.2026): Neuer Name „Zoetrope Maker“ in beiden Sprachen; MIT-Lizenz eingetragen
 - **1.0.2** (25.12.2026): Detailansicht und eigene kleine Vorschau für die Mitte; neue Hintergrundmuster sind sofort sichtbar und in Bewegung; Muster-Richtung wirkt immer; kleine Ringvorschau zeigt auch das Hintergrundmuster
@@ -23,7 +24,7 @@ Aktuelle Version: **1.1.0** (25.12.2026)
 ## Funktionen
 
 - Vorschau auf einem gezeichneten Plattenspieler: durch die Kamera, mit bloßem Auge oder im Stillstand
-- Figuren auf Reisen: auf einer Spirale von innen nach außen, zurück oder hin und her, mit einstellbarer Länge
+- Figuren auf Reisen: auf einer Spirale von innen nach außen, zurück oder hin und her, mit einstellbarer Länge und Überschlag
 - Ringe bearbeiten: Figurgröße, Tempo, Richtung, Wandern, Ringbreite, Hintergrundmuster und alle Farben
 - Aufteilung mit vielen Ringen oder mit wenigen, großen Ringen
 - Eigene Fotos und Logos, die hüpfen, sich drehen, pulsieren, wackeln oder umklappen
@@ -41,7 +42,7 @@ Tiefsee, Weltraum, Garten, Rennen, Disco und Arcade. Dazu kommen Rollerdisco (ob
 
 ![Raketen starten klein in der Mitte und fliegen auf einer Spirale nach außen](bild-spirale.gif)
 
-Beim Ring unter **Weg der Figur** „von innen nach außen“ wählen. **Länge des Wegs** bestimmt, wie viele Umdrehungen die Figur unterwegs ist.
+Beim Ring unter **Weg der Figur** „von innen nach außen“ wählen. **Länge des Wegs** bestimmt, wie viele Umdrehungen die Figur unterwegs ist. Mit **Überschlag** dreht sie sich dabei um sich selbst.
 
 ### Auf dem Handy
 
