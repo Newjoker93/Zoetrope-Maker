@@ -1,6 +1,6 @@
-/* Zoetrop-Werkstatt – Offline-Unterstützung.
+/* Zoetrope Maker – Offline-Unterstützung.
    Online wird immer die neueste Version geladen, offline die zuletzt gespeicherte. */
-var CACHE = "zoetrop-1.0.2";
+var CACHE = "zoetrop-1.0.3";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
