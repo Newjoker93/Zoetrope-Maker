@@ -2,6 +2,10 @@
 
 Eine kostenlose Web-App, mit der du eigene Zoetrop-Scheiben für den Schallplattenspieler gestaltest und auf normalem Papier ausdruckst. Auf dem laufenden Plattenteller erwachen die Figuren durch die Handykamera zum Leben. Die App läuft komplett im Browser und braucht weder Server noch Konto noch Installation.
 
+![Tanzende Figuren und Discokugeln auf der drehenden Scheibe, durch die Kamera gesehen](bild-animation.gif)
+
+![Startseite der App mit Ideenfeld und Plattenspieler](bild-start.jpg)
+
 ## Version
 
 Aktuelle Version: **1.0.0** (25.12.2026)
@@ -19,6 +23,18 @@ Aktuelle Version: **1.0.0** (25.12.2026)
 - Druck in Originalgröße: 17,5 cm und 19 cm auf A4, 28 cm auf A3, 29,5 cm (LP) auf vier Blatt A4
 - Testblatt, das Drehzahl, Bildrate, Belichtung und Mittelloch prüft
 - Kurzes Video zum Verschicken
+
+### Vorlagen
+
+Tiefsee, Weltraum, Garten, Rennen, Disco und Arcade. Als siebte Vorlage gibt es Rollerdisco, oben im Bild der Startseite zu sehen.
+
+![Sechs Vorlagen auf dem Plattenspieler](bild-vorlagen.jpg)
+
+### Auf dem Handy
+
+Links wird ein Ring bearbeitet, rechts die Scheibe ausgedruckt. Die Vorschau oben läuft immer mit.
+
+![Ring bearbeiten und Ausdrucken auf dem Handy](bild-handy.jpg)
 
 ## Benutzung
 
@@ -69,6 +85,13 @@ Unter **Über diese App** kannst du alle gespeicherten Scheiben samt eigenen Bil
 
 Scheiben und Bilder bleiben auf deinem Gerät im Browser. Die App überträgt nichts an einen Server und lädt weder Schriften noch Programmteile von fremden Seiten. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde. Lade deshalb ab und zu eine Sicherung herunter.
 
+## Veröffentlichung mit GitHub Pages
+
+1. Diese Dateien in das Repository hochladen, alle in die oberste Ebene: `index.html`, `README.md`, `manifest.webmanifest`, `sw.js`, `icon-180.png`, `icon-192.png` und `icon-512.png`. Die Zusatzdateien sorgen für das App-Symbol und die Offline-Nutzung. Die Bilder `bild-….jpg` und `bild-animation.gif` gehören nur zu dieser Anleitung.
+2. Unter **Settings → Pages** die Veröffentlichung vom Hauptzweig (`main`) aktivieren.
+3. Die angezeigte Adresse öffnen. Beim ersten Mal kann es ein paar Minuten dauern.
+
+Bei einer neuen Version die Nummer in `sw.js` (Zeile `CACHE`) mit erhöhen, damit alte Offline-Dateien verschwinden.
 
 ## Sicherheit
 
