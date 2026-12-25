@@ -8,16 +8,17 @@ Eine kostenlose Web-App, mit der du eigene Zoetrop-Scheiben für den Schallplatt
 
 ## Version
 
-Aktuelle Version: **1.0.0** (25.12.2026)
+Aktuelle Version: **1.0.1** (25.12.2026)
 
 ### Änderungsverlauf
 
+- **1.0.1** (25.12.2026): Tempo und Richtung für alle Musterringe und für die Mitte einstellbar; Muster laufen im Kamerabild jetzt gleichmäßig statt zu flackern
 - **1.0.0** (25.12.2026): Erste Version für GitHub, als App installierbar und offline nutzbar; Scheiben per Idee zeichnen lassen, einzelne Ringe neu zeichnen, eigene Bilder; sieben Vorlagen und 22 Figuren; Druck als PDF, dazu SVG, PNG und Video; Testblatt für die Kamera; mitlaufende Vorschau; Retro-Design der 70er und 80er; Deutsch und Englisch; Datensicherung
 
 ## Funktionen
 
 - Vorschau auf einem gezeichneten Plattenspieler: durch die Kamera, mit bloßem Auge oder im Stillstand
-- Ringe bearbeiten: Figurgröße, Tempo, Wandern, Ringbreite, Hintergrundmuster und alle Farben
+- Ringe bearbeiten: Figurgröße, Tempo, Richtung, Wandern, Ringbreite, Hintergrundmuster und alle Farben
 - Aufteilung mit vielen Ringen oder mit wenigen, großen Ringen
 - Eigene Fotos und Logos, die hüpfen, sich drehen, pulsieren, wackeln oder umklappen
 - Druck in Originalgröße: 17,5 cm und 19 cm auf A4, 28 cm auf A3, 29,5 cm (LP) auf vier Blatt A4

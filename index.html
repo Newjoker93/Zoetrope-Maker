@@ -79,6 +79,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:32px;border-radius:4px;bor
 input[type=file]{width:100%;font-size:14px}input[type=file]::file-selector-button{min-height:44px;border-radius:7px;border:1px solid #1c0d06;background:linear-gradient(#fffaf0,#dccfb4);color:#24110a;font:600 15px Figtree,sans-serif;padding:6px 12px;margin-right:8px}
 .wish{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.wish input{flex:1 1 220px;min-height:46px;border:2px solid #1b120c;border-radius:7px;background:#fff1d2;color:#24110a;padding:6px 12px}
 #title{border:0;border-bottom:2px solid var(--line);background:none;font:400 clamp(27px,3.6vw,40px)/1.2 Shrikhand,'Cooper Black',Georgia,serif;color:#a62d12;width:100%;padding:4px 0}
+#core{flex:1 1 280px}#core label{display:grid;gap:4px;font-size:14px;font-weight:600;flex:0 1 170px}#core label:first-child{align-self:end}#core input[type=color]{align-self:end}
 </style>
 <section class="band" id="edit"><div class="in">
  <label for="title" class="note">Name der Scheibe</label><input id="title" maxlength="60">
@@ -87,7 +88,7 @@ input[type=file]{width:100%;font-size:14px}input[type=file]::file-selector-butto
  <div class="ctl" style="max-width:420px"><label><span>Aufteilung</span><select id="spread"><option value="">Viele Ringe</option><option value="1">Wenige, große Ringe</option></select></label></div>
  <p class="note" id="fit" style="margin-top:10px"></p>
  <div id="rings"></div>
- <div class="row" style="margin-top:14px"><b>Mitte</b><span id="core" class="row"></span></div>
+ <div class="row" style="margin-top:14px"><b style="flex-basis:100%">Mitte</b><span id="core" class="row"></span></div>
  <div id="lib" hidden style="margin-top:28px"><h2>Gespeicherte Scheiben</h2><div id="saved" class="row" style="margin-top:12px"></div></div>
 </div></section>
 
@@ -2049,16 +2050,17 @@ Eine kostenlose Web-App, mit der du eigene Zoetrop-Scheiben für den Schallplatt
 
 ## Version
 
-Aktuelle Version: **1.0.0** (25.12.2026)
+Aktuelle Version: **1.0.1** (25.12.2026)
 
 ### Änderungsverlauf
 
+- **1.0.1** (25.12.2026): Tempo und Richtung für alle Musterringe und für die Mitte einstellbar; Muster laufen im Kamerabild jetzt gleichmäßig statt zu flackern
 - **1.0.0** (25.12.2026): Erste Version für GitHub, als App installierbar und offline nutzbar; Scheiben per Idee zeichnen lassen, einzelne Ringe neu zeichnen, eigene Bilder; sieben Vorlagen und 22 Figuren; Druck als PDF, dazu SVG, PNG und Video; Testblatt für die Kamera; mitlaufende Vorschau; Retro-Design der 70er und 80er; Deutsch und Englisch; Datensicherung
 
 ## Funktionen
 
 - Vorschau auf einem gezeichneten Plattenspieler: durch die Kamera, mit bloßem Auge oder im Stillstand
-- Ringe bearbeiten: Figurgröße, Tempo, Wandern, Ringbreite, Hintergrundmuster und alle Farben
+- Ringe bearbeiten: Figurgröße, Tempo, Richtung, Wandern, Ringbreite, Hintergrundmuster und alle Farben
 - Aufteilung mit vielen Ringen oder mit wenigen, großen Ringen
 - Eigene Fotos und Logos, die hüpfen, sich drehen, pulsieren, wackeln oder umklappen
 - Druck in Originalgröße: 17,5 cm und 19 cm auf A4, 28 cm auf A3, 29,5 cm (LP) auf vier Blatt A4
@@ -2143,7 +2145,7 @@ html:has(#pin.on){scroll-padding-top:170px}
 {
 let lang='de';const tx=(d,e)=>lang=='en'?e:d,$=i=>document.getElementById(i),TAU=Math.PI*2,clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------- Umgebung: in Claude oder eigenständig (GitHub Pages) ---------- */
-const APPV='1.0.0',APPD='25.12.2026',WEB=(()=>{let top=true;try{top=self===self.top}catch{top=false}return top&&!window.claude?.use})();
+const APPV='1.0.1',APPD='25.12.2026',WEB=(()=>{let top=true;try{top=self===self.top}catch{top=false}return top&&!window.claude?.use})();
 const idb=(store,mode,fn)=>new Promise((y,n)=>{const o=indexedDB.open('zoetrop',1);o.onupgradeneeded=()=>['scheiben','bilder'].forEach(k=>o.result.createObjectStore(k));o.onerror=()=>n(o.error);o.onsuccess=()=>{const d=o.result,t=d.transaction(store,mode),q=fn(t.objectStore(store));t.oncomplete=()=>{d.close();y(q?.result)};t.onerror=t.onabort=()=>{d.close();n(t.error)}}});
 const listDiscs=async()=>{const k=await idb('scheiben','readonly',s=>s.getAllKeys()),v=await idb('scheiben','readonly',s=>s.getAll());return k.map((id,i)=>({id,data:()=>v[i]}))};
 let discCb=()=>{};const tellDiscs=async()=>discCb({docs:await listDiscs()});
@@ -2208,7 +2210,7 @@ function nPart(p,dep,cnt){if(!p||typeof p!='object'||dep>6||++cnt.n>90)return nu
  if(o.t=='group'){o.parts=(Array.isArray(p.parts)?p.parts:[]).map(q=>nPart(q,dep+1,cnt)).filter(Boolean);return o}
  if(o.t=='path'){if(typeof p.d!='string'||p.d.length>1500||!/^\s*[Mm][\sMmLlHhVvCcSsQqTtAaZz0-9eE+,.\-]*$/.test(p.d))return null;o.d=p.d}
  o.stroke=hex(p.stroke,null);o.fill=hex(p.fill,p.fill=='none'||o.stroke?null:'#222222');o.sw=num(p.sw,0,40,o.stroke?3:0);return o}
-const nBg=b=>({pattern:PATS[b?.pattern]?b.pattern:'uni',a:hex(b?.a,'#ffffff').slice(0,7),b:hex(b?.b,'#dddddd').slice(0,7),per:num(b?.per,.1,3,1),drift:Math.round(num(b?.drift,-8,8,0))});
+const nBg=b=>({pattern:PATS[b?.pattern]?b.pattern:'uni',a:hex(b?.a,'#ffffff').slice(0,7),b:hex(b?.b,'#dddddd').slice(0,7),per:Math.max(1,Math.round(num(b?.per,.1,3,1))),drift:Math.round(num(b?.drift,-8,8,0))});
 function nScene(s){if(!s||!Array.isArray(s.rings)||!s.rings.length)throw Error('leer');return{title:nm(String(s.title||tx('Meine Scheibe','My disc')).slice(0,60)),core:nBg(s.core),big:!!s.big,rings:s.rings.slice(0,9).filter(r=>r&&typeof r=='object').map(r=>({name:nm(String(r.name||'Ring').slice(0,40)),h:num(r.h,15,220,100),cycles:Math.round(num(r.cycles,1,8,2)),drift:Math.round(num(r.drift,-2,2,0)),scale:num(r.scale,.4,1.6,1),bg:nBg(r.bg),parts:(Array.isArray(r.parts)?r.parts:[]).map((c=>p=>nPart(p,0,c))({n:0})).filter(Boolean)})).map((o,i)=>{const p=s.rings.filter(r=>r&&typeof r=='object')[i].pic,m=s.rings.filter(r=>r&&typeof r=='object')[i].mv;if(p&&/^[\w-]{1,64}$/.test(p.src)){o.pic={src:p.src,w:num(p.w,5,100,80),h:num(p.h,5,100,80)};o.mv=Object.hasOwn(MV,m)?m:'huepfen';o.parts=picParts(o.pic,o.mv);loadPic(p.src)}return o})}}
 /* ---------- Eigene Bilder ---------- */
 const PICS={},jobs={};
@@ -2253,16 +2255,16 @@ const mark=()=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift();$('u
 const setScene=(s,id=null)=>{if(S)mark();S=nScene(s);curId=id;openRing=-1;$('title').value=S.title;list();dirty()};
 /* ---------- Vorschau ---------- */
 const bmp=document.createElement('canvas'),blur=document.createElement('canvas');let timer,blurOk=false;
-function render(){const px=1800;bmp.width=bmp.height=px;const c=bmp.getContext('2d'),{N,D}=cfg();c.translate(px/2,px/2);c.scale(px/200,px/200);draw(cv(c),S,N,D);blurOk=false;last=-1}
+function render(){const px=1800;bmp.width=bmp.height=px;const c=bmp.getContext('2d'),{N,D}=cfg();c.translate(px/2,px/2);c.scale(px/200,px/200);c.beginPath();c.arc(0,0,100,0,TAU);c.clip();draw(cv(c),S,N,D);blurOk=false;last=-1}
 function mkBlur(){const n=14;blur.width=blur.height=900;const c=blur.getContext('2d');for(let i=0;i<n;i++){c.setTransform(1,0,0,1,450,450);c.rotate(i/n*.3);c.globalAlpha=1/(i+1);c.drawImage(bmp,-450,-450,900,900)}blurOk=true}
 const dirty=()=>{timer=timer||setTimeout(()=>{timer=0;render();info();keep()},60)};
 let last=-1;let pinned=false;const minis=[];new IntersectionObserver(([e])=>{pinned=!e.isIntersecting&&e.boundingClientRect.top<0;$('pin').classList.toggle('on',pinned);last=-1},{rootMargin:'-70px 0px 0px'}).observe($('plinth'));$('pin').onclick=()=>scrollTo({top:$('deck').getBoundingClientRect().top+scrollY-10,behavior:calm?'auto':'smooth'});
 function tick(t){requestAnimationFrame(tick);if(!S||!bmp.width)return;const{fps,N,rpm}=cfg(),k=view=='still'?0:Math.floor(t/1000*fps),id=view=='eye'?t:k;if(id===last)return;last=id;
  if(view=='eye'&&!blurOk)mkBlur();const paint=(el,fn)=>{const q=Math.min(2,devicePixelRatio||1),w=Math.round(el.clientWidth*q),h=Math.round(el.clientHeight*q);if(!w)return;if(el.width!=w||el.height!=h){el.width=w;el.height=h}
- const c=el.getContext('2d'),[R,y]=fn(w,h);c.setTransform(1,0,0,1,0,0);c.fillStyle='#1a1a1a';c.fillRect(0,0,w,h);c.translate(w/2,y);c.rotate(view=='eye'?t/1000*rpm/60*TAU:(k%N)*TAU/N);c.beginPath();c.arc(0,0,R,0,TAU);c.clip();c.drawImage(view=='eye'?blur:bmp,-R,-R,2*R,2*R)};
+ const c=el.getContext('2d'),[R,y]=fn(w,h);c.setTransform(1,0,0,1,0,0);c.fillStyle='#1a1a1a';c.fillRect(0,0,w,h);c.translate(w/2,y);c.rotate(view=='eye'?t/1000*rpm/60*TAU:(k%N)*TAU/N);c.drawImage(view=='eye'?blur:bmp,-R,-R,2*R,2*R)};
  const r=$('disc').getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)paint($('disc'),(w,h)=>near?[w*1.25,w*1.25+h*.03]:[w/2,h/2]);
  if(pinned){paint($('mini'),w=>[w/2,w/2]);const f=openRing<0?null:layout(S,N).out.find(l=>l.r==S.rings[openRing]);paint($('zoom'),(w,h)=>{if(!f)return[h*1.7,h*1.76];const R=Math.min(h*6,h*66/(f.o-f.i));return[R,h/2+R*f.m/100]})}
- for(const m of minis){const b=m.el.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)continue;const c=m.el.getContext('2d'),z=144/Math.max(110,m.r.h);c.setTransform(1,0,0,1,0,0);c.fillStyle=m.r.bg.a;c.fillRect(0,0,144,144);if(!m.r.parts.length){c.setTransform(1.6,0,0,1.6,72,150);const T=cv(c);T.push(0,0,k*360/N,1,1,1);pat(T,m.r.bg,38,80,N/2);T.pop();continue}c.setTransform(z,0,0,z,72,72);m.r.parts.forEach(q=>part(cv(c),q,(k%N)*m.r.cycles/N))}}
+ for(const m of minis){const b=m.el.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)continue;const c=m.el.getContext('2d'),z=144/Math.max(110,m.r.h);c.setTransform(1,0,0,1,0,0);c.fillStyle=m.r.bg.a;c.fillRect(0,0,144,144);if(!m.r.parts.length){c.setTransform(1.6,0,0,1.6,72,150);const T=cv(c);T.push(0,0,k*360/N,1,1,1);pat(T,m.r.bg,38,80,N);T.pop();continue}c.setTransform(z,0,0,z,72,72);m.r.parts.forEach(q=>part(cv(c),q,(k%N)*m.r.cycles/N))}}
 /* ---------- Ringe bearbeiten ---------- */
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
 const walk=(ps,f)=>ps.forEach(p=>{f(p);p.parts&&walk(p.parts,f)});
@@ -2270,16 +2272,17 @@ const pick=(val,label,fn)=>{let first=true;const i=el('input',{type:'color',valu
 const range=(id,label,min,max,step,val,fn)=>{let first=true;const i=el('input',{type:'range',id,min,max,step});i.value=val;i.oninput=()=>{if(first){mark();first=false}fn(+i.value);dirty()};i.onchange=()=>{first=true};return el('label',{},label,i)};
 const sel=(id,label,opts,val,fn)=>{const s=el('select',{id});for(const[v,t]of opts)s.append(el('option',{value:v,textContent:t}));s.value=val;s.onchange=()=>{mark();fn(s.value);dirty()};return el('label',{},label,s)};
 let wish='',rnote={},ctl=null;
+const spd=(id,b,main)=>{if(b.pattern=='uni')return[];let dir=b.drift<0?-1:1;return[range(id,main?tx('Tempo','Speed'):tx('Muster-Tempo','Pattern speed'),0,8,1,Math.abs(b.drift),v=>b.drift=v*dir),sel(id+'d',main?tx('Richtung','Direction'):tx('Muster-Richtung','Pattern direction'),[[-1,tx('nach links','to the left')],[1,tx('nach rechts','to the right')]],dir,v=>{dir=+v;b.drift=Math.abs(b.drift)*dir})]};
 function list(){minis.length=0;$('spread').value=S.big?'1':'';const box=$('rings');box.replaceChildren(...S.rings.map((r,i)=>{const c=el('canvas',{width:144,height:144});c.setAttribute('aria-hidden','true');minis.push({el:c,r});const op=openRing==i,b=el('button',{textContent:op?tx('Schließen','Close'):tx('Bearbeiten','Edit')});b.setAttribute('aria-expanded',op);b.onclick=()=>{openRing=op?-1:i;wish='';list()};
  const w=el('div',{className:'ring'},el('div',{className:'head'},c,el('b',{textContent:r.name}),b));if(!op)return w;
  const mv=(d,t)=>{const x=el('button',{textContent:t,disabled:!S.rings[i+d]});x.onclick=()=>{mark();S.rings.splice(i+d,0,S.rings.splice(i,1)[0]);openRing=i+d;list();dirty()};return x},del=el('button',{textContent:tx('Löschen','Delete'),disabled:S.rings.length<2});del.onclick=()=>{mark();S.rings.splice(i,1);openRing=-1;list();dirty()};
  const g=el('div',{className:'ctl'});if(r.pic)g.append(sel('rv',tx('Bewegung','Motion'),mvN(),r.mv,v=>{r.mv=v;r.parts=picParts(r.pic,v)}));if(r.parts.length){g.append(range('rs',tx('Figurgröße','Figure size'),.5,1.6,.05,r.scale,v=>r.scale=v),range('rc',tx('Tempo','Speed'),1,8,1,r.cycles,v=>r.cycles=v),sel('rd',tx('Figuren wandern','Figures drift'),[[-1,tx('nach links','to the left')],[0,tx('bleiben stehen','stay in place')],[1,tx('nach rechts','to the right')]],Math.sign(r.drift),v=>r.drift=+v))}
- g.append(range('rh',tx('Ringbreite','Ring width'),15,200,5,r.h,v=>r.h=v),sel('rp',tx('Hintergrund','Background'),Object.entries(PATS).map(([k,v])=>[k,nm(v)]),r.bg.pattern,v=>r.bg.pattern=v),range('rm',tx('Muster läuft','Pattern moves'),-8,8,1,r.bg.drift,v=>r.bg.drift=v));
+ g.append(range('rh',tx('Ringbreite','Ring width'),15,200,5,r.h,v=>r.h=v),sel('rp',tx('Hintergrund','Background'),Object.entries(PATS).map(([k,v])=>[k,nm(v)]),r.bg.pattern,v=>{r.bg.pattern=v;setTimeout(list)}),...spd('rm',r.bg,!r.parts.length));
  const cols=new Map();walk(r.parts,p=>['fill','stroke'].forEach(k=>{if(p[k])(cols.get(p[k])||cols.set(p[k],[]).get(p[k])).push([p,k])}));
  const cr=el('div',{className:'row'},el('b',{className:'note',textContent:tx('Farben','Colours')}),pick(r.bg.a,tx('Hintergrund','Background'),v=>r.bg.a=v),pick(r.bg.b,tx('Musterfarbe','Pattern colour'),v=>r.bg.b=v),...[...cols].filter(([k])=>k.length<9).slice(0,12).map(([k,u])=>pick(k,tx('Figurfarbe','Figure colour'),v=>u.forEach(([p,a])=>p[a]=v))));
  const wi=el('input',{id:'wish',value:wish,maxLength:300,placeholder:tx('z. B. mach daraus einen Hai','e.g. turn it into a shark')});wi.setAttribute('aria-label',tx('Wunsch für diesen Ring','Wish for this ring'));wi.oninput=()=>wish=wi.value;const wb=el('button',{className:'go rgo',textContent:tx('Ring neu zeichnen','Redraw this ring'),disabled:!!ctl});wb.onclick=()=>askRing(r);const ws=el('button',{className:'rstop',textContent:tx('Abbrechen','Cancel'),hidden:!ctl});ws.onclick=()=>$('stop').click();
  w.append(el('div',{className:'wish'},wi,wb,ws),el('p',{id:'rmsg',className:'led',style:'margin-top:12px',hidden:rnote.r!=r,textContent:rnote.r==r?rnote.t:''}),g,cr,el('div',{className:'row',style:'margin-top:12px'},mv(-1,tx('Nach außen','Move outwards')),mv(1,tx('Nach innen','Move inwards')),del));return w}));
- const p=sel('cp','',Object.entries(PATS).map(([k,v])=>[k,nm(v)]),S.core.pattern,v=>S.core.pattern=v);p.firstElementChild?.setAttribute('aria-label',tx('Muster der Mitte','Centre pattern'));$('core').replaceChildren(p,pick(S.core.a,tx('Grundfarbe der Mitte','Centre base colour'),v=>S.core.a=v),pick(S.core.b,tx('Musterfarbe der Mitte','Centre pattern colour'),v=>S.core.b=v));$('undo').disabled=!undo.length;last=-1}
+ const p=sel('cp','',Object.entries(PATS).map(([k,v])=>[k,nm(v)]),S.core.pattern,v=>{S.core.pattern=v;setTimeout(list)});p.firstElementChild?.setAttribute('aria-label',tx('Muster der Mitte','Centre pattern'));$('core').replaceChildren(p,pick(S.core.a,tx('Grundfarbe der Mitte','Centre base colour'),v=>S.core.a=v),pick(S.core.b,tx('Musterfarbe der Mitte','Centre pattern colour'),v=>S.core.b=v),...spd('cs',S.core,true));$('undo').disabled=!undo.length;last=-1}
 function info(){const{N,fps,D,rpm}=cfg(),{out}=layout(S,N),miss=S.rings.length-out.length,f=out.find(l=>l.r.parts.length),w=f?TAU*f.m/N*D/200*f.g*f.r.scale:0,hid=(f&&(f.b=halfW(f.r)),S.big)&&S.rings.filter(q=>q.parts.length).length>3;
  $('big').textContent=N+tx(' Bilder pro Umdrehung',' images per turn');$('calc').textContent=(f?tx(`Äußere Figuren: bis etwa ${(w*f.b/50).toFixed(0)} × ${(w*f.r.h/100).toFixed(0)} mm. `,`Outer figures: up to about ${(w*f.b/50).toFixed(0)} × ${(w*f.r.h/100).toFixed(0)} mm. `):'')+tx(`Bei 1/1000 s Belichtung verwischt ein Bild nur um ${fps/10} % seiner Breite.`.replace('.',',').replace(/,$/,'.'),`At a 1/1000 s exposure an image blurs by only ${fps/10}% of its width.`);
  $('r33').className=rpm==45?'':'on';$('r45').className=rpm==45?'on':'';$('hfps').textContent=fps+tx(' Bilder/s',' fps');$('hz').textContent=fps;$('fit').textContent=S.big?tx('Zu sehen sind die ersten drei Figurenringe und ein Musterring.','Shown are the first three figure rings and one pattern ring.')+(hid?tx(' Mit „Nach außen“ holst du andere nach vorn.',' Use “Move outwards” to bring others in.'):'')+(cfg().N>32?tx(' Noch größer wird es unten mit 45 U/min und 24 Bildern/s.',' For even larger figures choose 45 rpm and 24 fps below.'):''):miss?tx(`Für ${miss} ${miss>1?'Ringe':'Ring'} ganz innen ist kein Platz mehr. Mach andere schmaler oder lösche einen.`,`No room left for the innermost ${miss>1?miss+' rings':'ring'}. Make others narrower or delete one.`):tx('Oben steht der äußerste Ring.','The outermost ring is at the top.')}
@@ -2288,7 +2291,7 @@ const SPEC=()=>`Du gestaltest flache Phenakistiskop-/Zoetrop-Scheiben, die auf P
 
 {"title":"kurz","core":BG,"rings":[RING,...]}  // rings[0] ist ganz außen
 RING={"name":"kurz","h":${S.big?'130-200':'80-160'},"cycles":1-6,"drift":-1|0|1,"bg":BG,"parts":[PART,...]}
-BG={"pattern":"uni|strahlen|wellen|zacken|punkte|spirale","a":"#rrggbb","b":"#rrggbb","per":0.3-2,"drift":-6..6}  // a=Grund, b=Muster, drift=Laufrichtung
+BG={"pattern":"uni|strahlen|wellen|zacken|punkte|spirale","a":"#rrggbb","b":"#rrggbb","per":1|2,"drift":-8..8}  // a=Grund, b=Muster, drift=Tempo und Richtung, 0 steht still
 PART={"t":"path|circle|ellipse|rect|group", ...}
  path: "d" (SVG-Pfad) | circle: "r" | ellipse: "rx","ry" | rect: "w","h","rr" (um x,y zentriert) | group: "parts":[...] (Gelenk, dreht um eigenen Ursprung)
  Stil: "fill":"#rrggbb" oder "none", "stroke","sw"
